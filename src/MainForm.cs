@@ -32,8 +32,7 @@ internal sealed partial class MainForm : PaperWindow
     private readonly Panel headingRule;
     private readonly List<string> files = new List<string>();
     private readonly Font headingFont = PaperTheme.Serif(26f, FontStyle.Bold);
-    private readonly Font brandFont = PaperTheme.Serif(13f, FontStyle.Bold);
-    private readonly Font compactBrandFont = PaperTheme.Serif(11f, FontStyle.Bold);
+    private readonly Font brandFont = PaperTheme.SharedFont("Segoe UI Semibold", 11f, FontStyle.Regular);
     private readonly Font bodyFont = PaperTheme.Sans(12f, FontStyle.Regular);
     private readonly Font sectionFont = PaperTheme.Serif(15f, FontStyle.Bold);
     private readonly Font navigationFont = PaperTheme.Sans(11f, FontStyle.Regular);
@@ -187,9 +186,16 @@ internal sealed partial class MainForm : PaperWindow
 
     private void InitializeRail()
     {
-        brandMark.Bounds = new Rectangle(Px(25), Px(29), Px(32), Px(32));
+        brandMark.SetBounds(Px(23), Px(27), Px(30), Px(30));
         brandMark.Paint += (sender, e) =>
-            PaperGlyph.Draw(e.Graphics, brandMark.ClientRectangle, PaperIcon.Check, PaperTheme.Accent);
+        {
+            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            using (var shape = PaperTheme.RoundedRectangle(brandMark.ClientRectangle, Px(7)))
+            using (var fill = new SolidBrush(PaperTheme.Selection))
+                e.Graphics.FillPath(fill, shape);
+            var glyph = Rectangle.Inflate(brandMark.ClientRectangle, -Px(6), -Px(6));
+            PaperGlyph.Draw(e.Graphics, glyph, PaperIcon.Document, PaperTheme.AccentDark);
+        };
         rail.Controls.Add(brandMark);
         rail.Controls.Add(brand);
 
@@ -223,7 +229,7 @@ internal sealed partial class MainForm : PaperWindow
         rail.Controls.Add(release);
 
         var divider = Rule(PaperTheme.Line, DockStyle.None);
-        divider.SetBounds(Px(27), Px(88), rail.Width - Px(47), Px(1));
+        divider.SetBounds(Px(23), Px(78), rail.Width - Px(43), Px(1));
         divider.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         rail.Controls.Add(divider);
 
@@ -293,10 +299,8 @@ internal sealed partial class MainForm : PaperWindow
         workspace.Padding = compact
             ? new Padding(Px(25), Px(20), Px(25), Px(13))
             : new Padding(Px(34), Px(20), Px(34), Px(13));
-        brandMark.SetBounds(Px(compact ? 21 : 23), Px(29), Px(28), Px(32));
-        brand.Font = compact ? compactBrandFont : brandFont;
-        int brandLeft = Px(compact ? 54 : 58);
-        brand.SetBounds(brandLeft, Px(27), rail.Width - brandLeft - Px(3), Px(38));
+        int brandLeft = Px(57);
+        brand.SetBounds(brandLeft, Px(29), rail.Width - brandLeft - Px(8), Px(30));
         ArrangeHeading();
     }
 

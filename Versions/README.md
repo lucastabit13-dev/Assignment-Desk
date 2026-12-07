@@ -1,8 +1,8 @@
 # Portable version archive
 
-Each folder contains the portable EXE for that version. On GitHub, open the EXE link and choose **Download raw file**. Windows installer packages are published separately under **Releases**.
+Each folder contains the historical portable EXE for that version. On GitHub, open the EXE link and choose **Download raw file**. New automatic releases include the portable EXE and Windows installer under **Releases**.
 
-**Latest archived build** [v1.4.1](v1.4.1/AssignmentDesk.exe)
+**Latest build in this archive** [v1.4.1](v1.4.1/AssignmentDesk.exe)
 
 ## All versions
 

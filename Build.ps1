@@ -1,5 +1,6 @@
 param(
-    [string] $Output
+    [string] $Output,
+    [version] $ReleaseVersion
 )
 
 $ErrorActionPreference = 'Stop'
@@ -26,6 +27,9 @@ $buildId = [Guid]::NewGuid().ToString('N')
 $buildDirectory = Join-Path ([IO.Path]::GetTempPath()) "assignment-desk-build-$buildId"
 $null = [IO.Directory]::CreateDirectory($buildDirectory)
 $builtExe = Join-Path $buildDirectory $exeName
+$source = Join-Path $PSScriptRoot 'src'
+$versionSource = Join-Path $source 'AssemblyVersion.cs'
+$generatedVersion = Join-Path $buildDirectory 'AssemblyVersion.cs'
 
 $arguments = @(
     '/nologo'
@@ -37,18 +41,29 @@ $arguments = @(
     '/r:System.Windows.Forms.dll'
     '/r:System.Web.Extensions.dll'
     "/out:$builtExe"
-    "/win32icon:$(Join-Path $PSScriptRoot 'AssignmentDesk.ico')"
+    "/win32icon:$(Join-Path $source 'AssignmentDesk.ico')"
     "/resource:$(Join-Path $PSScriptRoot 'Workflow.txt'),Workflow.txt"
-    (Join-Path $PSScriptRoot 'Program.cs')
-    (Join-Path $PSScriptRoot 'MainForm.cs')
-    (Join-Path $PSScriptRoot 'PresetDialog.cs')
-    (Join-Path $PSScriptRoot 'PresetStore.cs')
-    (Join-Path $PSScriptRoot 'PaperControls.cs')
-    (Join-Path $PSScriptRoot 'CodexBackend.cs')
+    (Join-Path $source 'Program.cs')
+    (Join-Path $source 'MainForm.cs')
+    (Join-Path $source 'PresetDialog.cs')
+    (Join-Path $source 'PresetStore.cs')
+    (Join-Path $source 'PaperControls.cs')
+    (Join-Path $source 'CodexBackend.cs')
 )
 
 try {
-    & $compiler @arguments
+    if ($ReleaseVersion) {
+        if ($ReleaseVersion.Build -lt 0) { throw 'Provide a release version such as 1.4.2 or 1.4.2.0.' }
+        $number = [version]::new($ReleaseVersion.Major, $ReleaseVersion.Minor, $ReleaseVersion.Build,
+            [Math]::Max(0, $ReleaseVersion.Revision))
+        [IO.File]::WriteAllLines($generatedVersion, @(
+            'using System.Reflection;'
+            "[assembly: AssemblyVersion(""$number"")]"
+            "[assembly: AssemblyFileVersion(""$number"")]"
+        ))
+        $versionSource = $generatedVersion
+    }
+    & $compiler @arguments $versionSource
     if ($LASTEXITCODE -ne 0) {
         throw "The build failed with exit code $LASTEXITCODE."
     }
@@ -61,7 +76,7 @@ try {
         }
         $fullOutput = Join-Path $PSScriptRoot "Versions\$release\$exeName"
         if (Test-Path -LiteralPath $fullOutput) {
-            throw "$release is already archived. Set a new release version in Program.cs or use -Output for a test build."
+            throw "$release is already archived. Set -ReleaseVersion to build another version, or use -Output for a test build."
         }
     }
 
@@ -82,5 +97,6 @@ try {
     Get-Item -LiteralPath $fullOutput
 } finally {
     [IO.File]::Delete($builtExe)
+    [IO.File]::Delete($generatedVersion)
     [IO.Directory]::Delete($buildDirectory)
 }

@@ -7,8 +7,6 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Assignment Desk")]
 [assembly: AssemblyDescription("A Windows workspace for assignment setup and Codex handoff.")]
 [assembly: AssemblyProduct("Assignment Desk")]
-[assembly: AssemblyVersion("1.4.1.0")]
-[assembly: AssemblyFileVersion("1.4.1.0")]
 
 internal static class Program
 {

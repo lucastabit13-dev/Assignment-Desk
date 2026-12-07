@@ -4,13 +4,15 @@ Assignment Desk is a Windows app for preparing an assignment and its instruction
 
 ## Install on Windows
 
-1. Get `AssignmentDesk-Setup-v<version>.exe` from **Releases** on GitHub or from the local `Installers\v<version>` folder after building it.
+1. Get `AssignmentDesk-Setup.exe` from the latest release's **Assets** on GitHub. Local builds use a versioned setup filename under `Installers\v<version>`.
 2. Run Setup and open **Assignment Desk** from the Windows Start menu. Setup also offers an optional desktop shortcut.
-3. For a new version, close Assignment Desk and run the newer installer over the existing installation. The installer updates the app in place. Updates are installed when you run Setup.
+3. Leave **Automatically install Assignment Desk updates** enabled in Setup. Windows checks for a newer release at sign-in and every 30 minutes while you are signed in. It installs the update in place once Assignment Desk is closed. Running a newer Setup manually works too.
 
 The installer supports Windows 10 and Windows 11 with [.NET Framework 4.8 or later](https://learn.microsoft.com/dotnet/framework/install/on-windows-and-server). It installs for the current Windows user by default under `%LOCALAPPDATA%\Programs\Assignment Desk`. To remove the app, open **Settings → Apps → Installed apps** and choose **Uninstall** for Assignment Desk.
 
 For portable use, run the EXE from the [version archive](Versions/README.md) or download the portable asset under Releases. The setup and portable downloads are unsigned. Each release package includes SHA-256 hashes you can compare with `Get-FileHash` in PowerShell.
+
+GitHub's Setup includes its own repository as the update source. Public releases need no sign-in for updates. For a private repository, install the [GitHub CLI](https://cli.github.com/) on the Windows PC and sign in with `gh auth login` once. The updater uses that sign-in. The last check is recorded in `%LOCALAPPDATA%\AssignmentDesk\update-status.txt`.
 
 ## Run an assignment
 
@@ -46,7 +48,7 @@ Use the ChatGPT desktop app for desktop handoff. For in-app runs, use Codex CLI 
 
 ## Build from source
 
-Open PowerShell in this folder and run `.\Build.ps1`. The Windows .NET Framework compiler builds a portable EXE with the icon and workflow embedded. The script archives it as `Versions\v<version>\AssignmentDesk.exe` using the version in [Program.cs](Program.cs). Each archive has its own executable and remains available when you release a newer one.
+The Windows .NET Framework compiler builds the portable EXE with the icon and workflow embedded. For local testing, specify a build output path. GitHub uses the same build script with its automatically assigned version.
 
 For a test build, pass an explicit output path.
 
@@ -54,37 +56,35 @@ For a test build, pass an explicit output path.
 .\Build.ps1 -Output (Join-Path $env:TEMP 'AssignmentDesk-test.exe')
 ```
 
-To build Setup locally, install [Inno Setup 6](https://jrsoftware.org/inno-setup/downloads) for the compiler, then run:
+To build Setup locally, install Inno Setup 6 for the compiler, then package that EXE. [Inno Setup downloads](https://jrsoftware.org/inno-setup/downloads).
 
 ```powershell
-.\Build-Installer.ps1
+.\Build-Installer.ps1 -PortablePath (Join-Path $env:TEMP 'AssignmentDesk-test.exe') -OutputDirectory (Join-Path $env:TEMP 'AssignmentDesk-packages')
 ```
 
-The script packages the archived EXE for the current source version and writes Setup, a versioned portable EXE, and `SHA256SUMS.txt` to `Installers\v<version>`. Use `-CompilerPath` for a custom location of `ISCC.exe`, `-Version v1.4.1` to package a specific archive, or `-OutputDirectory` to build a separate copy of a package that already exists.
+Without `-PortablePath`, the packaging script uses the matching historical EXE under `Versions/`. `-Version v1.4.1` selects a specific archive. Use `-CompilerPath` for a custom location of `ISCC.exe`, `-UpdateRepository owner/repo` to connect a local installer to GitHub, and a fresh `-OutputDirectory` to rebuild a package.
 
 ## Publish this folder to GitHub
 
 In GitHub Desktop, select **File → Add local repository** and choose this Assignment Desk folder. Use **Publish repository** to choose the repository name and visibility. The [GitHub Desktop publishing guide](https://docs.github.com/en/desktop/adding-and-cloning-repositories/adding-an-existing-project-to-github-using-github-desktop) shows the same steps.
 
-The source, installer definition, release workflow, and **Versions** archive are included. The root portable copies, generated installers, and local test files are ignored by Git. Installer downloads go on the GitHub release.
+The source, installer and updater, release workflow, and **Versions** archive are included. Git ignores the root portable EXE, generated installers, and the **Local** folder. The first push containing the release workflow starts a build and publishes Setup under **Releases**. For an existing GitHub repository, push the updated `main` branch.
 
-For the first installer release, create and push the tag `v1.4.1` on the commit that contains the release files. In GitHub Desktop, right-click the commit under **History**, choose **Create Tag**, and push. The [Windows release workflow](.github/workflows/windows-release.yml) packages the release and attaches all three files to a draft under **Releases**. Open the draft, review the notes and assets, and publish it. [GitHub Desktop tag instructions](https://docs.github.com/en/desktop/managing-commits/managing-tags-in-github-desktop).
+An existing Windows install can use this GitHub repository once its update source is configured. If its installer was built locally for this checkout, its updater can pick up the GitHub origin after publishing. Otherwise, install the first installer from GitHub once to configure the update source.
 
-## Update the installer for a future release
+## Release an update
 
-1. Make the app changes and update both version attributes in [Program.cs](Program.cs). For example, use `1.4.2.0` for release tag `v1.4.2`.
-2. Run `.\Build.ps1` and test the new archived EXE. Run `.\Build-Installer.ps1` if you want a local installer to test over the previous installation.
-3. Add the new version to the [archive index](Versions/README.md). Commit and push the changes, including the new numbered folder under **Versions**. Create and push the matching tag on that commit.
-4. Review and publish the draft once the **Windows release** action succeeds. Users install the new version by downloading and running its Setup EXE.
+Commit the change and **push to `main`**. GitHub Actions assigns the version, compiles the pushed source, builds the installer, and publishes the installer, portable EXE, and SHA-256 manifest under **Releases**. When a Windows install has automatic updates enabled, it picks up the new release on its next check while the app is closed.
 
-Keep the `AppId` in [the installer definition](installer/AssignmentDesk.iss) stable so future installers update the existing Windows installation. If you only need the new installer locally, the first two steps are enough.
+Older portable builds stay in the [commit archive](Versions/README.md). New automated installers and portable builds stay in GitHub Releases. See [AGENTS.md](AGENTS.md) for what to preserve when changing the release process.
 
 ## Project files
 
 | File or folder | Purpose |
 | --- | --- |
-| [MainForm.cs](MainForm.cs), [PaperControls.cs](PaperControls.cs), [Program.cs](Program.cs) | Windows interface, animations, and application entry point |
-| [PresetDialog.cs](PresetDialog.cs), [PresetStore.cs](PresetStore.cs) | Preset editing and per-user storage |
-| [CodexBackend.cs](CodexBackend.cs), [Workflow.txt](Workflow.txt) | Prompt preparation, CLI sessions, and desktop handoff |
+| [src](src/) | Windows interface, presets, and Codex integration |
+| [Workflow.txt](Workflow.txt) | Bundled assignment instructions |
+| [installer](installer/) | Windows Setup and the installed updater |
+| [scripts](scripts/) | GitHub release publishing |
 | [Build.ps1](Build.ps1), [Build-Installer.ps1](Build-Installer.ps1) | Portable EXE and installer packaging |
 | [Versions](Versions/README.md) | Historical portable builds |

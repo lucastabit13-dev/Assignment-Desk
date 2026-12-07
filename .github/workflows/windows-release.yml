@@ -2,44 +2,46 @@ name: Windows release
 
 on:
   push:
-    tags:
-      - 'v[0-9]*.[0-9]*.[0-9]*'
+    branches: [main]
+
+concurrency:
+  group: assignment-desk-windows-release
+  queue: max
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   package:
     runs-on: windows-2025
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
 
-      - name: Build installer from the archived portable EXE
+      - name: Build the portable app and installer
+        id: build
         shell: powershell
         run: |
-          if ($env:GITHUB_REF_NAME -notmatch '^v\d+\.\d+\.\d+(?:\.\d+)?$') {
-            throw 'Use a version tag like v1.4.1.'
-          }
-          $setup = .\Build-Installer.ps1
-          if ($setup.Name -ne "AssignmentDesk-Setup-$env:GITHUB_REF_NAME.exe") {
-            throw 'The tag must match the version in Program.cs and the archived EXE.'
-          }
+          $versionSource = Get-Content -LiteralPath .\src\AssemblyVersion.cs -Raw
+          $versionText = [regex]::Match($versionSource, 'AssemblyFileVersion\("([\d.]+)"\)').Groups[1].Value
+          $baseline = [version] $versionText
+          $patch = $baseline.Build + [int] $env:GITHUB_RUN_NUMBER
+          if ($patch -gt 65534) { throw 'Set a new release version series in src/AssemblyVersion.cs.' }
+          $version = [version]::new($baseline.Major, $baseline.Minor, $patch, 0)
+          $tag = 'v' + $version.ToString(3)
+          $working = Join-Path $env:RUNNER_TEMP 'assignment-desk'
+          $portable = .\Build.ps1 -ReleaseVersion $version -Output (Join-Path $working 'AssignmentDesk.exe')
+          $setup = .\Build-Installer.ps1 -Version $tag -PortablePath $portable.FullName -OutputDirectory $working -StableAssetNames -UpdateRepository $env:GITHUB_REPOSITORY
+          "tag=$tag" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding UTF8
+          "package=$($setup.DirectoryName)" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding UTF8
 
-      - name: Create draft release
+      - name: Publish the Windows release
         shell: powershell
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          $tag = $env:GITHUB_REF_NAME
-          $package = Join-Path 'Installers' $tag
-          $assets = @(
-            (Join-Path $package "AssignmentDesk-Setup-$tag.exe")
-            (Join-Path $package "AssignmentDesk-Portable-$tag.exe")
-            (Join-Path $package 'SHA256SUMS.txt')
-          )
-          gh release create $tag @assets --verify-tag --draft --generate-notes --title "Assignment Desk $tag"
-          if ($LASTEXITCODE -ne 0) {
-            exit $LASTEXITCODE
-          }
+          RELEASE_TAG: ${{ steps.build.outputs.tag }}
+          RELEASE_PACKAGE: ${{ steps.build.outputs.package }}
+        run: .\scripts\Publish-WindowsRelease.ps1 -Repository $env:GITHUB_REPOSITORY -Tag $env:RELEASE_TAG -Commit $env:GITHUB_SHA -PackageDirectory $env:RELEASE_PACKAGE

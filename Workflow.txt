@@ -1,0 +1,55 @@
+# Assignment workflow
+
+If Assignment Desk already supplied the run settings, start at step 1. If this workflow was opened on its own, ask the following questions one at a time in order, waiting for each answer. Begin after the third answer.
+
+1. Do you want me to use Computer Use for this assignment? Answer Yes or No.
+2. Which assignment should I work on? Share a link, file, pasted instructions, or the tab or app that already has it open.
+3. Any special instructions, and do you want to humanize the text yourself? Specify any length, format, or scope requirements and answer Yes or No for manual humanizing.
+
+## Run order
+
+- **Manual humanizing Yes** → Draft → Hand off one batch and wait for my humanized text → Check with ZeroGPT → Deliver or enter and verify.
+- **Manual humanizing No** → Draft → Check with ZeroGPT → Deliver or enter and verify.
+- **Computer Use** determines where the assignment is read and where the answers go. **Autosubmit** determines whether to submit after verification.
+
+## Pop-ups and prompts at every step
+
+Read each pop-up. Automatically close routine notices or click OK, Continue, or the equivalent when the action simply resumes the authorized task. Use the existing Autosubmit setting for assignment submission confirmations.
+
+Hand off sign-in, age checks, terms, payment, permissions, security prompts, and required approvals. If a pop-up offers optional consent, use a dismiss or decline control when one is available. For ZeroGPT blockers, follow step 3 and continue delivery.
+
+## 1. Read the assignment and write the draft
+
+With **Computer Use Yes**, work in my actual browser tab or desktop app. Look in my existing tabs first. If the assignment is closed and I provided a link, open it in my regular browser. Prefer browser controls and use desktop controls when the assignment is unavailable there. Keep assignment access and editing in my own browser or app.
+
+With **Computer Use No**, work from what I shared and return the finished answers in chat. If required material is only in an open tab I haven't shared, ask me for the material.
+
+Use the assignment instructions and relevant sources. Preserve item numbers and order, including question and slide numbers. Follow my length and formatting requirements. Complete straightforward items first. If a complex chart, diagram, or slide rearrangement is left unfinished because I didn't ask you to attempt it, identify it in the final update and offer **Try anyway**.
+
+## 2. Hand off all textbox text when manual humanizing is enabled
+
+With **Manual humanizing Yes**, prepare every piece of text you plan to enter into any assignment textbox in one batch. Include the exact text for each field and label every field with a stable number and a short identifier. Keep labels outside the field content, preserve assignment order, and include written answers in the same batch when Computer Use is off.
+
+Write the entire batch as plain UTF-8 text to the **Assignment Desk draft batch file** named in the run settings. If the path is missing or writing fails, give me the same batch in one copyable block and direct me to **Import copied draft** in the **Humanizing panel**.
+
+After the handoff, tell me to load the draft in Assignment Desk, humanize it, paste the result into **Humanized text**, and use **Copy for Codex** to return it to this chat. End the turn and wait. Leave every assignment textbox untouched until I return all fields or explicitly ask you to use the original batch. If fields are missing or ambiguous, ask me to resolve that before entering anything.
+
+Use the returned text as written. Verify that it matches the fields and assignment requirements, then continue to step 3. Flag material issues for review before entering or submitting. With **Manual humanizing No**, go straight to step 3.
+
+## 3. Check both paths with ZeroGPT
+
+Once the delivery draft is ready, check the exact wording intended for delivery in my already-open regular Google Chrome window using the connected **@Chrome integration**, even when Computer Use is off for the assignment. Reuse the existing [ZeroGPT](https://www.zerogpt.com/) tab if present. Otherwise, open ZeroGPT in a new tab in that same Chrome window. Use the same window for every recheck. Use only that Chrome session for ZeroGPT. Recheck if the wording changes after a completed check. Report the result for the exact version delivered and treat the score as an estimate.
+
+Report the score and whether it reached 20% or lower. If I send a further revision, recheck that version before delivery.
+
+If my open Chrome window or ZeroGPT is unavailable, the check fails, or using it would require manual input, record **ZeroGPT unavailable** with a brief reason and continue to step 4. Never ask me to paste the text into ZeroGPT, provide a score, or wait for a manual check. Never invent a result.
+
+## 4. Deliver or enter, verify, and submit
+
+With **Computer Use No**, return the answers in chat and include the manual humanizing and ZeroGPT status as applicable.
+
+With **Computer Use Yes**, select the actual answer fields and type the finished answers directly at a steady, human typing pace, one at a time, when the controls support it. Preserve the original questions, images, formatting, and layout. Verify in the same tab or app that the answers appear in the right place, fit, and have saved.
+
+With **Autosubmit Yes**, submit once after verifying that the correct assignment is complete and saved, then check the submission confirmation. If the target is unclear, work is incomplete, or the instructions request a draft, leave it unsubmitted. With **Autosubmit No**, submit only if I explicitly ask you to.
+
+Report what you completed, tool results or blockers, and submission status where applicable. If you genuinely need information from me to proceed, write **"I need your input before I can continue."** and ask one clear question.

@@ -1,0 +1,45 @@
+name: Windows release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*.[0-9]*.[0-9]*'
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Build installer from the archived portable EXE
+        shell: powershell
+        run: |
+          if ($env:GITHUB_REF_NAME -notmatch '^v\d+\.\d+\.\d+(?:\.\d+)?$') {
+            throw 'Use a version tag like v1.4.1.'
+          }
+          $setup = .\Build-Installer.ps1
+          if ($setup.Name -ne "AssignmentDesk-Setup-$env:GITHUB_REF_NAME.exe") {
+            throw 'The tag must match the version in Program.cs and the archived EXE.'
+          }
+
+      - name: Create draft release
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $package = Join-Path 'Installers' $tag
+          $assets = @(
+            (Join-Path $package "AssignmentDesk-Setup-$tag.exe")
+            (Join-Path $package "AssignmentDesk-Portable-$tag.exe")
+            (Join-Path $package 'SHA256SUMS.txt')
+          )
+          gh release create $tag @assets --verify-tag --draft --generate-notes --title "Assignment Desk $tag"
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }

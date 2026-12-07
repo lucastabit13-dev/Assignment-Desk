@@ -1,0 +1,42 @@
+# Portable version archive
+
+Each folder contains the portable EXE for that version. On GitHub, open the EXE link and choose **Download raw file**. Windows installer packages are published separately under **Releases**.
+
+**Latest archived build** [v1.4.1](v1.4.1/AssignmentDesk.exe)
+
+## All versions
+
+- [v1.4.1](v1.4.1/AssignmentDesk.exe)
+- [v1.4.0](v1.4.0/AssignmentDesk.exe)
+- [v1.3.17](v1.3.17/AssignmentDesk.exe)
+- [v1.3.16](v1.3.16/AssignmentDesk.exe)
+- [v1.3.15](v1.3.15/AssignmentDesk.exe)
+- [v1.3.14](v1.3.14/AssignmentDesk.exe)
+- [v1.3.13](v1.3.13/AssignmentDesk.exe)
+- [v1.3.12](v1.3.12/AssignmentDesk.exe)
+- [v1.3.11](v1.3.11/AssignmentDesk.exe)
+- [v1.3.10](v1.3.10/AssignmentDesk.exe)
+- [v1.3.9](v1.3.9/AssignmentDesk.exe)
+- [v1.3.8](v1.3.8/AssignmentDesk.exe)
+- [v1.3.7](v1.3.7/AssignmentDesk.exe)
+- [v1.3.6](v1.3.6/AssignmentDesk.exe)
+- [v1.3.5](v1.3.5/AssignmentDesk.exe)
+- [v1.3.4](v1.3.4/AssignmentDesk.exe)
+- [v1.3.3](v1.3.3/AssignmentDesk.exe)
+- [v1.3.2](v1.3.2/AssignmentDesk.exe)
+- [v1.3.1](v1.3.1/AssignmentDesk.exe)
+- [v1.3.0](v1.3.0/AssignmentDesk.exe)
+- [v1.2.9](v1.2.9/AssignmentDesk.exe)
+- [v1.2.8](v1.2.8/AssignmentDesk.exe)
+- [v1.2.7](v1.2.7/AssignmentDesk.exe)
+- [v1.2.6](v1.2.6/AssignmentDesk.exe)
+- [v1.2.5](v1.2.5/AssignmentDesk.exe)
+- [v1.2.4](v1.2.4/AssignmentDesk.exe)
+- [v1.2.3](v1.2.3/AssignmentDesk.exe)
+- [v1.2.2](v1.2.2/AssignmentDesk.exe)
+- [v1.2.1](v1.2.1/AssignmentDesk.exe)
+- [v1.2.0](v1.2.0/AssignmentDesk.exe)
+- [v1.1.2](v1.1.2/AssignmentDesk.exe)
+- [v1.1.1](v1.1.1/AssignmentDesk.exe)
+- [v1.1.0](v1.1.0/AssignmentDesk.exe)
+- [v1.0.0](v1.0.0/AssignmentDesk.exe)

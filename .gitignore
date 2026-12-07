@@ -1,0 +1,15 @@
+# Local copies of the archived portable executable and generated release assets.
+/AssignmentDesk.exe
+/AssignmentDesk-Updated.exe
+/Installers/
+
+# Local design and verification files.
+/.desk-qa/
+/.release-qa/
+/Mockups/
+/AssignmentDesk-Mockups.zip
+*.tmp
+*.TMP
+*.log
+.env
+.env.*

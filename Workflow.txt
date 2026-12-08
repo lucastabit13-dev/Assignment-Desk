@@ -9,7 +9,7 @@ If Assignment Desk already supplied the run settings, start at step 1. If this w
 ## Run order
 
 - **Manual humanizing Yes** → Draft → Hand off one batch and wait for my humanized text → Check with ZeroGPT → Deliver or enter and verify.
-- **Manual humanizing No** → Draft → Check with ZeroGPT → Deliver or enter and verify.
+- **Manual humanizing No** → Draft → Deliver or enter and verify.
 - **Computer Use** determines where the assignment is read and where the answers go. **Autosubmit** determines whether to submit after verification.
 
 ## Pop-ups and prompts at every step
@@ -34,9 +34,11 @@ Write the entire batch as plain UTF-8 text to the **Assignment Desk draft batch 
 
 After the handoff, tell me to load the draft in Assignment Desk, humanize it, paste the result into **Humanized text**, and use **Copy for Codex** to return it to this chat. End the turn and wait. Leave every assignment textbox untouched until I return all fields or explicitly ask you to use the original batch. If fields are missing or ambiguous, ask me to resolve that before entering anything.
 
-Use the returned text as written. Verify that it matches the fields and assignment requirements, then continue to step 3. Flag material issues for review before entering or submitting. With **Manual humanizing No**, go straight to step 3.
+Use the returned text as written. Verify that it matches the fields and assignment requirements, then continue to step 3. Flag material issues for review before entering or submitting. With **Manual humanizing No**, skip to step 4.
 
-## 3. Check both paths with ZeroGPT
+## 3. Check with ZeroGPT only when manual humanizing is enabled
+
+With **Manual humanizing No**, skip this step and continue to step 4. Do not open or use ZeroGPT.
 
 Once the delivery draft is ready, check the exact wording intended for delivery in my already-open regular Google Chrome window using the connected **@Chrome integration**, even when Computer Use is off for the assignment. Reuse the existing [ZeroGPT](https://www.zerogpt.com/) tab if present. Otherwise, open ZeroGPT in a new tab in that same Chrome window. Use the same window for every recheck. Use only that Chrome session for ZeroGPT. Recheck if the wording changes after a completed check. Report the result for the exact version delivered and treat the score as an estimate.
 
@@ -46,7 +48,7 @@ If my open Chrome window or ZeroGPT is unavailable, the check fails, or using it
 
 ## 4. Deliver or enter, verify, and submit
 
-With **Computer Use No**, return the answers in chat and include the manual humanizing and ZeroGPT status as applicable.
+With **Computer Use No**, return the answers in chat. Include ZeroGPT status only when manual humanizing was enabled.
 
 With **Computer Use Yes**, select the actual answer fields and type the finished answers directly at a steady, human typing pace, one at a time, when the controls support it. Preserve the original questions, images, formatting, and layout. Verify in the same tab or app that the answers appear in the right place, fit, and have saved.
 

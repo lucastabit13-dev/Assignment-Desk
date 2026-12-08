@@ -973,7 +973,8 @@ internal sealed partial class MainForm : PaperWindow
             details += " Open the Humanizing panel when Codex has a draft.";
         if (computerUse == true)
             details += " Choose @Chrome for browser work or @Computer for desktop apps.";
-        details += " Codex checks the final wording with ZeroGPT in your open Chrome window.";
+        if (humanize == true)
+            details += " Codex checks the final wording with ZeroGPT in your open Chrome window.";
         if (computerUse == true)
             details += " Autosubmit applies to this assignment only.";
         if (files.Count != 0)

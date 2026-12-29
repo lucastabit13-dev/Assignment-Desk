@@ -24,6 +24,14 @@ GitHub's Setup includes its own repository as the update source. Public releases
 
 You can preview the prompt before a run. For in-app results, copy the answer or follow up in the same Codex session. For desktop runs, review results and follow up in that chat. The assignment prompt instructs Codex to leave work unsubmitted unless you request submission.
 
+### Use the prepared prompt with another agent
+
+To hand off to Claude Code, T3 Code, Orca, or another agent host, open **Preview prompt**, choose **Copy prompt**, paste it into a new chat or session in the host you want, and send it. The copied prompt includes the assignment text, special instructions, run settings, and workflow. Assignment Desk only copies local file paths, not file contents, so attach or upload any listed files in that host before asking it to work. Give the host access to the assignment page or app yourself if Computer Use is enabled; the setting does not grant another host browser or desktop access.
+
+The portable handoff uses only the destination host's tools that are actually available. For example, use the normal chat composer in Claude Code, T3 Code, or Orca and paste the prompt there; browser or desktop actions depend on that host's own enabled tools. The `@Chrome` direction and ZeroGPT check are Codex-specific. If another host does not provide that integration, have it report the check as unavailable and continue without inventing a score.
+
+When **Humanize manually** is enabled, the other agent should return the complete numbered draft as one copyable block and wait. In Assignment Desk, open the **Humanizing panel**, use **Import copied draft** if needed, humanize the text, then use **Copy for Codex** to get the numbered batch. Paste that batch back into the same agent session with a request to continue from step 3. The agent should verify that every field is present before entering answers or submitting. For a host without Computer Use, answers are returned in chat for you to place manually.
+
 ## Reuse a setup with presets
 
 Open **Presets** from the sidebar or press **Ctrl+Shift+P**. Select **New preset**, name it, choose a work mode and writing mode, and add any reusable instructions. Use **Save as preset** on the Writing options screen to start with the current settings.

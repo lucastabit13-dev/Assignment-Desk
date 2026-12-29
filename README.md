@@ -20,9 +20,18 @@ GitHub's Setup includes its own repository as the update source. Public releases
 - **Computer Use** and **Manual humanizing** run in the ChatGPT desktop app's Codex chat. Assignment Desk prepares the prompt. Review it and press Send in Codex. If the composer is blank, paste the prepared prompt. For work in your existing browser tabs, enable the Chrome integration and select `@Chrome` in Codex. Enable `@Computer` for desktop app control when needed.
 - In **Writing options**, choose **Humanize manually**. Codex writes all textbox text to one batch that Assignment Desk loads in the **Humanizing panel**. Paste the humanized batch into the panel, then use **Copy for Codex** and send it in the same chat. If Codex cannot write the file, copy its draft block and use **Import copied draft**.
 - Both writing options direct Codex to check the final wording with ZeroGPT in your already-open Chrome window using the Chrome integration. For written answers with manual humanizing off, choose **Open Codex desktop** from the run screen to use that integration. If the check cannot run, Codex reports it as unavailable and continues without a manual handoff.
+- **Humanize manually** checks the final wording with ZeroGPT in your already-open Chrome window after you return the batch. If the check is unavailable, Codex continues with delivery. **Keep draft** skips ZeroGPT.
 - With Computer Use enabled, **Autosubmit** appears on **Run & review**. It starts off for each assignment. Turn it on to have Codex submit the completed assignment after checking that it is saved. The toggle resets if you change the assignment or writing options.
 
 You can preview the prompt before a run. For in-app results, copy the answer or follow up in the same Codex session. For desktop runs, review results and follow up in that chat. The assignment prompt instructs Codex to leave work unsubmitted unless you request submission.
+
+### Use the prepared prompt with another agent
+
+To hand off to Claude Code, T3 Code, Orca, or another agent host, open **Preview prompt**, choose **Copy prompt**, paste it into a new chat or session in the host you want, and send it. The copied prompt includes the assignment text, special instructions, run settings, and workflow. Assignment Desk only copies local file paths, not file contents, so attach or upload any listed files in that host before asking it to work. Give the host access to the assignment page or app yourself if Computer Use is enabled; the setting does not grant another host browser or desktop access.
+
+The portable handoff uses only the destination host's tools that are actually available. For example, use the normal chat composer in Claude Code, T3 Code, or Orca and paste the prompt there; browser or desktop actions depend on that host's own enabled tools. The `@Chrome` direction and ZeroGPT check are Codex-specific. If another host does not provide that integration, have it report the check as unavailable and continue without inventing a score.
+
+When **Humanize manually** is enabled, the other agent should return the complete numbered draft as one copyable block and wait. In Assignment Desk, open the **Humanizing panel**, use **Import copied draft** if needed, humanize the text, then use **Copy for Codex** to get the numbered batch. Paste that batch back into the same agent session with a request to continue from step 3. The agent should verify that every field is present before entering answers or submitting. For a host without Computer Use, answers are returned in chat for you to place manually.
 
 ## Reuse a setup with presets
 

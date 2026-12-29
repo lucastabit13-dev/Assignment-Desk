@@ -157,12 +157,17 @@ internal static class CodexBackend
 
         string workflow = LoadWorkflow();
         var prompt = new StringBuilder();
-        prompt.AppendLine("@Chrome Use my already-open regular Chrome window for every ZeroGPT check.");
-        prompt.AppendLine();
+        if (request.Humanize)
+        {
+            prompt.AppendLine("@Chrome Use my already-open regular Chrome window for every ZeroGPT check.");
+            prompt.AppendLine();
+        }
         prompt.AppendLine("Master Prompt setup completed in Assignment Desk.");
         prompt.AppendLine("Intake is complete. Apply these settings and start at step 1 of the workflow.");
         prompt.AppendLine("Computer Use: " + (request.ComputerUse ? "Yes" : "No"));
         prompt.AppendLine("Manual humanizing: " + (request.Humanize ? "Yes" : "No"));
+        if (!request.Humanize)
+            prompt.AppendLine("Skip ZeroGPT entirely, even if the workflow or assignment instructions below mention it.");
         if (request.Humanize && !String.IsNullOrEmpty(request.DraftBatchPath))
             prompt.AppendLine("Assignment Desk draft batch file: " + request.DraftBatchPath);
         prompt.AppendLine("Autosubmit: " + (request.ComputerUse && request.Autosubmit ? "Yes" : "No"));
